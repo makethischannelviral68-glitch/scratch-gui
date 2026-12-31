@@ -23,7 +23,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: BUILD_MODE=dist npm run webpack
+      - run: BUILD_MODE=dist STATIC_PATH=/scratch-gui/static npm run webpack
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
