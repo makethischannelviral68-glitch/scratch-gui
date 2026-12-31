@@ -25,7 +25,7 @@ const messages = defineMessages({
     }
 });
 
-const torpeSmileyUrl = val => (val && String(val).includes("c4733c0b702532f536903b160314f429") ? "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg" : val);
+const torpeSmileyUrl = (val, name) => ((val && String(val).includes("c4733c0b702532f536903b160314f429")) || name === "Torpe Smiley" ? "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg" : val);
 class LibraryItemComponent extends React.PureComponent {
     render () {
         const favoriteMessage = this.props.intl.formatMessage(
@@ -73,7 +73,7 @@ class LibraryItemComponent extends React.PureComponent {
                         className={styles.featuredImage}
                         loading="lazy"
                         draggable={false}
-                        src={torpeSmileyUrl(this.props.iconURL)}
+                        src={torpeSmileyUrl(this.props.iconURL, this.props.name)}
                     />
                 </div>
                 {this.props.insetIconURL ? (
