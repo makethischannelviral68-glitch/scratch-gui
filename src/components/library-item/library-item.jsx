@@ -25,7 +25,7 @@ const messages = defineMessages({
     }
 });
 
-const torpeSmileyUrl = (val) => (val && String(val).includes("c4733c0b702532f536903b160314f429") ? "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg" : val);
+const torpeSmileyUrl = val => (val && String(val).includes("c4733c0b702532f536903b160314f429") ? "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg" : val);
 class LibraryItemComponent extends React.PureComponent {
     render () {
         const favoriteMessage = this.props.intl.formatMessage(
@@ -37,7 +37,7 @@ class LibraryItemComponent extends React.PureComponent {
                 onClick={this.props.onFavorite}
             >
                 <img
-                    src={this.props.favorite ? favoriteActiveIcon : favoriteInactiveIcon}
+                    src={torpeSmileyUrl(this.props.favorite ? favoriteActiveIcon : favoriteInactiveIcon)}
                     className={styles.favoriteIcon}
                     draggable={false}
                     alt={favoriteMessage}
@@ -73,14 +73,14 @@ class LibraryItemComponent extends React.PureComponent {
                         className={styles.featuredImage}
                         loading="lazy"
                         draggable={false}
-                        src={this.props.iconURL}
+                        src={torpeSmileyUrl(this.props.iconURL)}
                     />
                 </div>
                 {this.props.insetIconURL ? (
                     <div className={styles.libraryItemInsetImageContainer}>
                         <img
                             className={styles.libraryItemInsetImage}
-                            src={this.props.insetIconURL}
+                            src={torpeSmileyUrl(this.props.insetIconURL)}
                             draggable={false}
                         />
                     </div>
@@ -165,13 +165,13 @@ class LibraryItemComponent extends React.PureComponent {
                                     >
                                         {this.props.bluetoothRequired ? (
                                             <img
-                                                src={bluetoothIconURL}
+                                                src={torpeSmileyUrl(bluetoothIconURL)}
                                                 draggable={false}
                                             />
                                         ) : null}
                                         {this.props.internetConnectionRequired ? (
                                             <img
-                                                src={internetConnectionIconURL}
+                                                src={torpeSmileyUrl(internetConnectionIconURL)}
                                                 draggable={false}
                                             />
                                         ) : null}
@@ -228,7 +228,7 @@ class LibraryItemComponent extends React.PureComponent {
                         <img
                             className={styles.libraryItemImage}
                             loading="lazy"
-                            src={this.props.iconURL}
+                            src={torpeSmileyUrl(this.props.iconURL)}
                             draggable={false}
                         />
                     </Box>
