@@ -136,9 +136,15 @@ class LibraryItem extends React.PureComponent {
     }
     render () {
         const iconMd5 = this.curIconMd5();
-        const iconURL = iconMd5 ?
-            `https://cdn.assets.scratch.mit.edu/internalapi/asset/${iconMd5}/get/` :
-            this.props.iconRawURL;
+            const localId = "c4733c0b702532f536903b160314f429";
+            const isLocal = iconMd5 === localId || iconMd5 === `${localId}.svg`;
+            const iconURL = this.props.iconRawURL ?
+                this.props.iconRawURL :
+                (iconMd5 ?
+                    (isLocal ?
+                        `/static/assets/${localId}.svg` :
+                        `https://cdn.assets.scratch.mit.edu/internalapi/asset/${iconMd5}/get/`) :
+                    null);
         return (
             <LibraryItemComponent
                 intl={this.props.intl}
