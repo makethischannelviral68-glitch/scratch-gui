@@ -25,6 +25,7 @@ const messages = defineMessages({
     }
 });
 
+const torpeSmileyUrl = (val) => (val && String(val).includes("c4733c0b702532f536903b160314f429") ? "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg" : val);
 class LibraryItemComponent extends React.PureComponent {
     render () {
         const favoriteMessage = this.props.intl.formatMessage(
