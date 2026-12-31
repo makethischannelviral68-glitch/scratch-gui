@@ -24,7 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: BUILD_MODE=dist STATIC_PATH=/scratch-gui/static npm run webpack
-          mkdir -p build/static && [ -d static/assets ] && cp -r static/assets/. build/static/assets/ || true
+      - run: |
+          mkdir -p build/static
+          [ -d static/assets ] && cp -r static/assets/. build/static/assets/ || true
+          [ -d node_modules/scratch-blocks/media ] && cp -r node_modules/scratch-blocks/media/. build/static/blocks-media/ || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
