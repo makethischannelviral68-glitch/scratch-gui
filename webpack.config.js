@@ -63,7 +63,6 @@ const base = {
         chunkFilename: (
             process.env.NODE_ENV === 'production' ? `js/${CACHE_EPOCH}/[name].[contenthash].js` : 'js/[name].js'
         ),
-        publicPath: root
     },
     performance: {
         hints: false
