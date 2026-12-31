@@ -143,7 +143,7 @@ class LibraryItem extends React.PureComponent {
                 (iconMd5 ?
                     (isLocal ?
                         `/static/assets/${localId}.svg` :
-                        `https:///scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg`) :
+                        `https://cdn.assets.scratch.mit.edu/internalapi/asset/${iconMd5}/get/`) :
                     null);
         return (
             <LibraryItemComponent

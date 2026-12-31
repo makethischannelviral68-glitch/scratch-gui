@@ -57,8 +57,7 @@ class Storage extends ScratchStorage {
     getAssetGetConfig (asset) {
         console.log("[TorpeMod storage]", asset.assetId, asset.dataFormat);
         if (asset.assetId === "c4733c0b702532f536903b160314f429") {
-            if (asset.assetId === "c4733c0b702532f536903b160314f429") return "/scratch-gui/static/assets/c4733c0b702532f536903b160314f429.svg";
-        return `/static/assets/${asset.assetId}.${asset.dataFormat}`;
+            return `/static/assets/${asset.assetId}.${asset.dataFormat}`;
         }
         return `${this.assetHost}/internalapi/asset/${asset.assetId}.${asset.dataFormat}/get/`;
     }
