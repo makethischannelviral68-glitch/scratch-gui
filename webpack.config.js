@@ -56,6 +56,7 @@ const base = {
         }
     },
     output: {
+    publicPath: "/scratch-gui/",
         filename: (
             process.env.NODE_ENV === 'production' ? `js/${CACHE_EPOCH}/[name].[contenthash].js` : 'js/[name].js'
         ),
