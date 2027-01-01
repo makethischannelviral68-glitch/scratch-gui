@@ -11,7 +11,7 @@ const NewYearBanner = () => (
         letterSpacing: '0.5px',
         whiteSpace: 'nowrap'
     }}>
-        Happy New Year 2027!
+        {'Happy New Year 2027!'}
     </div>
 );
 
