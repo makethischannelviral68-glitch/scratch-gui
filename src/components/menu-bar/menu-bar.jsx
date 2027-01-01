@@ -1,3 +1,4 @@
+import NewYearBanner from './ny-banner.jsx';
 import classNames from 'classnames';
 import {connect} from 'react-redux';
 import {compose} from 'redux';
@@ -1009,6 +1010,7 @@ class MenuBar extends React.Component {
                     </div>
                 </div>
 
+                <NewYearBanner />
                 <div className={styles.accountInfoGroup}>
                     <TWSaveStatus
                         showSaveFilePicker={this.props.showSaveFilePicker}
