@@ -1,0 +1,26 @@
+diff --git a/node_modules/scratch-vm/src/blocks/scratch3_procedures.js b/node_modules/scratch-vm/src/blocks/scratch3_procedures.js
+index 679fdf1..ce520d6 100644
+--- a/node_modules/scratch-vm/src/blocks/scratch3_procedures.js
++++ b/node_modules/scratch-vm/src/blocks/scratch3_procedures.js
+@@ -122,7 +122,7 @@ class Scratch3ProcedureBlocks {
+             if (util.target.runtime.compilerOptions.enabled && lowercaseValue === 'is compiled?') {
+                 return true;
+             }
+-            if (lowercaseValue === 'is turbowarp?') {
++            if (lowercaseValue === 'is turbowarp?' || lowercaseValue === 'is torpemod?') {
+                 return true;
+             }
+             // When the parameter is not found in the most recent procedure
+diff --git a/node_modules/scratch-vm/src/compiler/irgen.js b/node_modules/scratch-vm/src/compiler/irgen.js
+index 9bfd407..99fe4b3 100644
+--- a/node_modules/scratch-vm/src/compiler/irgen.js
++++ b/node_modules/scratch-vm/src/compiler/irgen.js
+@@ -242,7 +242,7 @@ class ScriptTreeGenerator {
+             const name = String(block.fields.VALUE.value);
+             const index = this.script.arguments.lastIndexOf(name);
+             if (index === -1) {
+-                if (name.toLowerCase() === 'is compiled?' || name.toLowerCase() === 'is turbowarp?') {
++                if (name.toLowerCase() === 'is compiled?' || name.toLowerCase() === 'is turbowarp?' || name.toLowerCase() === 'is torpemod?') {
+                     return this.createConstantInput(true).toType(InputType.BOOLEAN);
+                 }
+                 return this.createConstantInput(0);

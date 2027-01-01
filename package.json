@@ -16,7 +16,8 @@
     "test": "npm run test:lint && npm run test:unit",
     "test:lint": "eslint",
     "test:unit": "node --import ./test/register-hooks.mjs --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.mjs\"",
-    "watch": "webpack --watch"
+    "watch": "webpack --watch",
+    "postinstall": "npx --yes patch-package"
   },
   "dependencies": {
     "@microbit/microbit-universal-hex": "0.2.2",
