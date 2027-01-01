@@ -747,7 +747,7 @@ const myBlocks = function (isInitialSetup, isStage, targetId, colors) {
 
 const extraTurboWarpBlocks = `
 <block type="argument_reporter_boolean"><field name="VALUE">is compiled?</field></block>
-<block type="argument_reporter_boolean"><field name="VALUE">is TurboWarp?</field></block>
+<block type="argument_reporter_boolean"><field name="VALUE">Is TorpeMod?</field></block>
 `;
 
 const xmlOpen = '<xml style="display: none">';
